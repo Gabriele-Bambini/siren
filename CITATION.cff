@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it using the metadata below.
+title: "SIREN: calibrated baselines for CRISPRi enhancer-gene prediction"
+authors:
+  - given-names: Gabriele
+    family-names: Bambini
+    affiliation: "Università Commerciale Luigi Bocconi, Milano, Italia"
+version: v1.0
+date-released: "2026-08-23"
+license: MIT
+type: software
+repository-code: "https://github.com/Gabriele-Bambini/siren"
+abstract: >-
+  Benchmark code and results for CRISPRi enhancer-gene effect prediction on
+  EPCrisprBenchmark K562 (10,356 valid pairs). Evaluates a distance and
+  cell-type-matched ATAC gradient-boosting baseline with split-conformal
+  prediction intervals, cross-cell-type and cross-screen transfer, Enformer
+  in-silico deletion counterfactuals, and alternative ranking and two-stage
+  formulations.
+keywords:
+  - CRISPRi
+  - enhancer-gene prediction
+  - benchmark
+  - conformal prediction
+  - functional genomics
