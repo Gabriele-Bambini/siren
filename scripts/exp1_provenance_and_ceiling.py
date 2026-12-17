@@ -131,6 +131,10 @@ def _cluster_bootstrap_delta(
     }
 
 
+POWER_COLUMN = "PowerAtEffectSize25"
+POWER_THRESHOLD = 0.8
+
+
 def _score_panel(panel: pd.DataFrame, score: np.ndarray) -> Dict[str, float]:
     """All reported metrics for one (panel, scoring) combination."""
     hits = panel["sig"].values.astype(bool)
@@ -203,6 +207,23 @@ def main() -> int:
             entry["contrasts"][f"B_matched_minus_{other}"] = _cluster_bootstrap_delta(
                 hits, scores["B_matched_activity"], scores[other], elements
             )
+
+        # Robustness: the oracle ceiling depends on measurement power, so re-score
+        # the matched condition on pairs powered to detect a 25% effect. If the
+        # ceiling were an artefact of a few underpowered pairs, this would move it.
+        if POWER_COLUMN in panel.columns:
+            powered = panel[panel[POWER_COLUMN] >= POWER_THRESHOLD]
+            if len(powered) >= 20 and powered["sig"].nunique() > 1:
+                mask = (panel[POWER_COLUMN] >= POWER_THRESHOLD).values
+                entry["powered_subset"] = {
+                    "power_column": POWER_COLUMN,
+                    "power_threshold": POWER_THRESHOLD,
+                    "n_pairs": int(len(powered)),
+                    "n_dropped": int(len(panel) - len(powered)),
+                    "B_matched_activity": _score_panel(
+                        powered, scores["B_matched_activity"][mask]
+                    ),
+                }
         results["panels"][tag] = entry
         cond = entry["conditions"]
         print(

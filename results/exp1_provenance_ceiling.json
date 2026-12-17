@@ -90,6 +90,21 @@
           "ci_high": 8.436554058939894,
           "n_valid": 2000
         }
+      },
+      "powered_subset": {
+        "power_column": "PowerAtEffectSize25",
+        "power_threshold": 0.8,
+        "n_pairs": 2251,
+        "n_dropped": 9,
+        "B_matched_activity": {
+          "rho": 0.0935,
+          "rho_ceiling": 0.2278,
+          "rho_fraction_of_ceiling": 0.4106,
+          "normalised_auprc": 11.286,
+          "enrichment_at_1pct": 20.881,
+          "enrichment_at_2pct": 16.334,
+          "enrichment_at_5pct": 9.024
+        }
       }
     },
     "GM12878_heldout_screen": {
@@ -152,6 +167,21 @@
           "ci_low": -0.06697521356879044,
           "ci_high": 1.2678081489423558,
           "n_valid": 2000
+        }
+      },
+      "powered_subset": {
+        "power_column": "PowerAtEffectSize25",
+        "power_threshold": 0.8,
+        "n_pairs": 66,
+        "n_dropped": 2,
+        "B_matched_activity": {
+          "rho": 0.476,
+          "rho_ceiling": 0.772,
+          "rho_fraction_of_ceiling": 0.6165,
+          "normalised_auprc": 2.681,
+          "enrichment_at_1pct": 2.779,
+          "enrichment_at_2pct": 2.779,
+          "enrichment_at_5pct": 2.779
         }
       }
     },
@@ -216,6 +246,21 @@
           "ci_high": 1.9465437998390043,
           "n_valid": 2000
         }
+      },
+      "powered_subset": {
+        "power_column": "PowerAtEffectSize25",
+        "power_threshold": 0.8,
+        "n_pairs": 391,
+        "n_dropped": 5,
+        "B_matched_activity": {
+          "rho": 0.0968,
+          "rho_ceiling": 0.4865,
+          "rho_fraction_of_ceiling": 0.1989,
+          "normalised_auprc": 2.6,
+          "enrichment_at_1pct": 5.586,
+          "enrichment_at_2pct": 5.586,
+          "enrichment_at_5pct": 4.116
+        }
       }
     },
     "Jurkat_heldout_screen": {
@@ -278,6 +323,21 @@
           "ci_low": 1.5141272569773419,
           "ci_high": 14.465068922305765,
           "n_valid": 1913
+        }
+      },
+      "powered_subset": {
+        "power_column": "PowerAtEffectSize25",
+        "power_threshold": 0.8,
+        "n_pairs": 75,
+        "n_dropped": 0,
+        "B_matched_activity": {
+          "rho": 0.2291,
+          "rho_ceiling": 0.5039,
+          "rho_fraction_of_ceiling": 0.4546,
+          "normalised_auprc": 7.898,
+          "enrichment_at_1pct": 5.357,
+          "enrichment_at_2pct": 5.357,
+          "enrichment_at_5pct": 5.357
         }
       }
     },
@@ -342,6 +402,21 @@
           "ci_high": 2.200938924407862,
           "n_valid": 2000
         }
+      },
+      "powered_subset": {
+        "power_column": "PowerAtEffectSize25",
+        "power_threshold": 0.8,
+        "n_pairs": 1842,
+        "n_dropped": 76,
+        "B_matched_activity": {
+          "rho": 0.0828,
+          "rho_ceiling": 0.3768,
+          "rho_fraction_of_ceiling": 0.2197,
+          "normalised_auprc": 5.269,
+          "enrichment_at_1pct": 11.849,
+          "enrichment_at_2pct": 9.156,
+          "enrichment_at_5pct": 7.376
+        }
       }
     },
     "WTC11_heldout_screen": {
@@ -404,6 +479,21 @@
           "ci_low": -0.7507431624703269,
           "ci_high": 14.615376929053818,
           "n_valid": 2000
+        }
+      },
+      "powered_subset": {
+        "power_column": "PowerAtEffectSize25",
+        "power_threshold": 0.8,
+        "n_pairs": 1919,
+        "n_dropped": 2,
+        "B_matched_activity": {
+          "rho": 0.0455,
+          "rho_ceiling": 0.2089,
+          "rho_fraction_of_ceiling": 0.2177,
+          "normalised_auprc": 11.243,
+          "enrichment_at_1pct": 21.424,
+          "enrichment_at_2pct": 12.242,
+          "enrichment_at_5pct": 6.733
         }
       }
     }

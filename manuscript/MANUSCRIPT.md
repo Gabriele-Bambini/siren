@@ -33,11 +33,11 @@ its ceiling, out-of-context ranking quality (20–53%) is comparable to in-conte
 
 We then quantify what entering a new cell type actually costs. Ranking costs
 nothing: in two of three panels large enough to test, up to 400 labelled target
-pairs never beat the zero-shot K562 model, and a model trained on those pairs
-alone is far worse. Calibrated uncertainty does cost something, but little: a
+pairs buy no improvement over the zero-shot K562 model that survives seed noise,
+and a model trained on those pairs alone is far worse. Calibrated uncertainty does cost something, but little: a
 split-conformal 90% interval calibrated on K562 covers between 76.5% and 95.8%
 on new panels, and recalibrating on 50 element-disjoint target pairs restores
-88.4–90.5% everywhere it can be measured.
+88.8–90.5% everywhere it can be measured.
 
 We release the evaluation protocol — provenance ablation, ceiling-normalised ρ,
 budget-relative enrichment, leakage-safe splits with halo deconfliction, and an
@@ -177,9 +177,12 @@ prevalence and measurement power, not by model quality (Figure 1c).
 Normalised by its ceiling, the model attains 42% in-context and 20–53%
 out-of-context: 53% GM12878, 45% Jurkat, 22% second K562 screen, 22% WTC11, 20%
 HCT116. In-context performance is not special. Restricting to pairs with ≥80%
-power to detect a 25% effect leaves the picture unchanged (e.g. WTC11 11.2×
-enrichment on 1,919 powered pairs), so the ceiling reflects panel composition
-rather than a handful of underpowered outliers.
+power to detect a 25% effect does not rescue raw ρ: enrichment at a 2% budget is
+unchanged or slightly higher (WTC11 12.2× on 1,919 of 1,921 pairs; HCT116 5.6× on
+391 of 396) and the ceiling shifts by ≤0.03 in five of the six panels. It shifts
+most in the second K562 screen, 0.49 → 0.38 on 1,842 of 1,918 pairs — which cuts
+the same way, since that is panel composition and measurement power moving the
+ceiling, not model quality.
 
 The practical recommendation is narrow and testable: when comparing enhancer–gene
 predictors across CRISPRi panels, report enrichment at a stated screening budget
@@ -194,11 +197,12 @@ labelled target pairs to the K562 training set (up-weighted 20×), and separatel
 trained on those *n* pairs alone, evaluating on held-out elements of the same
 panel over 20 seeded draws (Figure 3a).
 
-In the second K562 screen and in WTC11 the zero-shot model is never beaten:
-adding target labels leaves WTC11 flat (13.9 zero-shot vs 13.3–15.0 with labels,
-SD 7.7–9.3) and actively degrades the K562 screen (3.83 → 2.46 at n = 400),
-where the added pairs pull the model toward a locally idiosyncratic, smaller
-sample. Models trained on target labels alone reach only 2.3 (K562) and 5.6
+In the second K562 screen and in WTC11, target labels buy nothing. WTC11 stays
+flat: 13.9 zero-shot against 13.3–15.0 with labels, a spread that straddles the
+zero-shot value in both directions and is small beside a seed-to-seed SD of
+7.7–9.3, so no mixed-in budget separates from zero-shot. The second K562 screen
+is actively degraded (3.83 → 2.46 at n = 400, SD 0.7–0.8), where the added pairs
+pull the model toward a locally idiosyncratic, smaller sample. Models trained on target labels alone reach only 2.3 (K562) and 5.6
 (WTC11) against zero-shot 3.8 and 13.9.
 
 HCT116 is the exception and the honest nuance: zero-shot 2.71 rises to 4.41 with
@@ -228,10 +232,15 @@ n = 25, 90.5% on Jurkat. GM12878 (n = 68 in total) cannot be split and is
 reported uncorrected.
 
 **A negative result worth recording.** Ranking pairs by seed-ensemble dispersion
-and abstaining on the least confident does *not* reduce error: risk is flat
-across retention levels in five panels and rises in HCT116 (mean absolute error
-0.044 at full coverage, 0.058 at 40% retention). Ensemble disagreement is not a
-usable confidence signal here; conformal recalibration is.
+and abstaining on the least confident does *not* generally reduce error. Risk is
+flat in four panels (|Δ| ≤ 0.004 in mean absolute error between full coverage and
+40% retention) and *rises* in HCT116, from 0.044 at full coverage to 0.058 at 40%
+retention — there the low-dispersion pairs the rule retains are the ones the model
+gets most wrong. Risk falls monotonically in exactly one panel, GM12878
+(0.064 → 0.025), which is also the smallest: 40% retention leaves 28 pairs, so we
+read it as consistent with noise rather than as a working signal. Ensemble
+disagreement is not a usable confidence signal on these panels; conformal
+recalibration is.
 
 ---
 
@@ -327,6 +336,11 @@ methods that reweight calibration scores by a covariate-shift likelihood ratio
 [10] are an alternative we do not pursue, because the shift between these panels
 is in the response as much as in the covariates. Selective prediction [11] ranks
 by across-seed standard deviation.
+
+**Power restriction.** As a robustness check the matched condition is re-scored
+on the subset with `PowerAtEffectSize25` ≥ 0.8, reported per panel under
+`powered_subset` in `results/exp1_provenance_ceiling.json` (panels with fewer
+than 20 powered pairs, or only one significance class among them, are skipped).
 
 **Inference.** Paired bootstrap over 2,000 resamples of *elements* (not pairs),
 reporting the median and the 2.5/97.5 percentiles of the difference.
