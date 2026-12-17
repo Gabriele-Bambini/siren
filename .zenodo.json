@@ -1,23 +1,25 @@
 {
-  "title": "SIREN: calibrated baselines for CRISPRi enhancer-gene prediction (v1.0)",
+  "title": "SIREN: leakage-safe, transfer-aware evaluation of CRISPRi enhancer-gene prediction (v2.0)",
   "upload_type": "software",
   "creators": [
     {
       "name": "Bambini, Gabriele",
-      "affiliation": "Università Commerciale Luigi Bocconi, Milano, Italia"
+      "affiliation": "Universit\u00e0 Commerciale Luigi Bocconi, Milano, Italia"
     }
   ],
-  "description": "<p>Code and benchmark results for CRISPRi enhancer-gene effect prediction on EPCrisprBenchmark K562 (10,356 valid pairs). Includes leakage-safe chromosome-holdout splits with halo deconfliction, a distance and ATAC gradient-boosting baseline with split-conformal intervals, Enformer in-silico deletion evaluations, and robustness checks across alternative formulations.</p>",
+  "description": "<p>Code, results and manuscript showing that the apparent collapse of cross-cell-type CRISPRi enhancer-gene prediction is produced by feature provenance and by a panel-dependent summary statistic, not by cell-type biology. On EPCrisprBenchmark, a K562-trained model with context-matched chromatin features reaches 2.6-11.6x enrichment at a 2% screening budget in four unseen cell types with no target labels; split-conformal intervals need about 50 target pairs to recover nominal coverage. Includes leakage-safe chromosome splits with halo deconfliction, budget-relative and ceiling-normalised metrics, a provenance ablation and an element-level paired bootstrap.</p>",
   "access_right": "open",
   "license": "MIT",
-  "version": "v1.0",
-  "pub_date": "2026-08-23",
+  "version": "v2.0",
+  "pub_date": "2026-12-17",
   "keywords": [
     "CRISPRi",
     "enhancer-gene prediction",
     "benchmark",
     "conformal prediction",
-    "functional genomics"
+    "functional genomics",
+    "domain shift",
+    "model evaluation"
   ],
   "related_identifiers": [
     {

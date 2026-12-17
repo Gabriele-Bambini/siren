@@ -3,38 +3,89 @@
 [![CI](https://github.com/Gabriele-Bambini/siren/actions/workflows/ci.yml/badge.svg)](https://github.com/Gabriele-Bambini/siren/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Code and results for a leakage-safe benchmark of CRISPRi enhancer-gene effect prediction on EPCrisprBenchmark K562 (10,356 valid pairs).
+Leakage-safe evaluation of CRISPRi enhancer–gene effect prediction on the
+EPCrisprBenchmark panels, and a protocol for deciding whether a predictor
+transfers to a cell type it was never trained on.
 
-## Summary of findings
+## Headline
 
-- **Simple calibrated baseline**: a LightGBM regressor trained on element-TSS distance and K562 ATAC features with split-conformal intervals achieves precision@2% = 0.40 (15.6x enrichment) on held-out chromosomes in-context and 0.605 on the K562 held-out panel, with empirical coverage close to the 90% nominal target.
-- **Cross-context transfer collapse**: cross-cell-type transfer drops to Spearman rho <= 0.04 and cross-screen transfer (Gasperini to EPCrisprBenchmark) drops to ratio 0.038, while conformal coverage remains calibrated.
-- **Enformer ISD counterfactuals**: a pre-registered evaluation of Enformer in-silico deletion deltas yields delta-rho = -0.275 after correcting a base-rate artifact in sign agreement.
-- **Alternative formulations**: learning-to-rank, two-stage classification-regression, uncertainty-penalized re-ranking, and hyperparameter search do not improve over the baseline.
+Cross-cell-type transfer of enhancer–gene prediction does **not** collapse. What
+collapses is a particular way of measuring it. Two correctable choices — scoring
+pairs with chromatin features measured in the *training* cell type, and
+summarising performance with a whole-panel rank correlation — manufacture an
+apparent "specificity wall". Fix both and a K562-trained gradient-boosting model
+prioritises 2.6–11.6× better than random at a 2% screening budget in four unseen
+cell types, with no labels from them.
 
-![Cross-context transfer matrix of Spearman rho on |CRISPRi effect|](results/fig_transfer_matrix.png)
+| | |
+|---|---|
+| **Provenance** | Stale (training-cell-type) activity features reproduce the collapse: HCT116 ρ = −0.008, WTC11 ρ = 0.033. Context-matched features recover ρ = 0.105 and 0.047 and up to +4.97 normalised AUPRC (95% CI +1.51, +14.47 on Jurkat). |
+| **Metric** | A perfect significance oracle reaches only ρ = 0.22–0.79 depending on the panel. As a fraction of that ceiling, out-of-context ranking (20–53%) matches in-context (42%). |
+| **Cost of a new cell type** | Zero labelled pairs for ranking (up to 400 target labels never beat zero-shot in 2 of 3 panels); ~50 for calibrated 90% intervals (coverage 0.765–0.958 → 0.888–0.905). |
 
-## Structure
+![One model, three summary statistics, three conclusions](results/fig1_metric_decides_conclusion.png)
 
-- `src/`: data harmonization, leakage-safe chromosome splits with halo deconfliction, baseline and graph models, Enformer ISD interface, conformal calibration, and metrics.
-- `scripts/`: experiment scripts (`hpc_*.py`) and a self-contained synthetic smoke test (`demo_synthetic.py`).
-- `tests/`: unit tests for leakage checks, split contracts, schemas, and metrics.
-- `results/`: summary JSONs and figures.
-
-## Usage
+## Reproduce
 
 ```bash
 pip install -r requirements.txt
 pytest tests
-python scripts/demo_synthetic.py
+python scripts/exp1_provenance_and_ceiling.py
+python scripts/exp2_zeroshot_vs_fewshot.py
+python scripts/exp3_conformal_under_shift.py
+python scripts/make_figures.py
 ```
 
-The `scripts/hpc_*.py` scripts expect processed benchmark and ENCODE tables under `data/raw/` (adjust the `REPO` path at the top of each script as needed).
+The two benchmark tables are fetched automatically into `data/raw/` from
+`EngreitzLab/CRISPR_comparison`; nothing else needs downloading. Each script
+writes a JSON to `results/` and `make_figures.py` renders the three figures as
+PNG and PDF. `python scripts/demo_synthetic.py` exercises the whole pipeline on
+synthetic data in ~20 s with no network access.
+
+## Experiments
+
+| script | question | output |
+|---|---|---|
+| `exp1_provenance_and_ceiling.py` | Does transfer fail because of biology, feature provenance, or the statistic? | `results/exp1_provenance_ceiling.json` |
+| `exp2_zeroshot_vs_fewshot.py` | How many labelled pairs does a new cell type cost for ranking? | `results/exp2_zeroshot_vs_fewshot.json` |
+| `exp3_conformal_under_shift.py` | Do transferred prediction intervals still cover? | `results/exp3_conformal_under_shift.json` |
+| `make_figures.py` | Publication figures 1–3 | `results/fig{1,2,3}_*.{png,pdf}` |
+
+## Structure
+
+- `src/benchmark/`: self-downloading loader, feature blocks, leakage-safe split,
+  and the evaluation primitives (budget enrichment, normalised AUPRC, oracle
+  ceiling) that replace raw ρ / AP as headline numbers.
+- `src/`: data harmonization, splits with halo deconfliction, baseline and graph
+  models, Enformer ISD interface, conformal calibration, metrics, prioritization.
+- `scripts/exp*.py`, `scripts/make_figures.py`: the current analysis.
+- `scripts/hpc_*.py`: the earlier HPC analysis (see *Superseded* below). These
+  expect processed tables under `data/raw/` and a `REPO` path edited at the top.
+- `tests/`: unit tests for leakage checks, split contracts, schemas, metrics.
+- `manuscript/MANUSCRIPT.md`: the write-up, with every number traced to a result
+  file.
+
+## Superseded
+
+An earlier version of this repository reported a "specificity wall": within-cell-type
+ρ = 0.18 against ρ = 0.014 (HCT116) and ρ = 0.040 (WTC11) across cell types
+(`results/fig_transfer_matrix.png`, `scripts/hpc_w7_multids.py`). That analysis
+scored every cell type with **K562** ENCODE ATAC peaks and summarised with raw
+whole-panel ρ. `exp1_provenance_and_ceiling.py` reproduces those values as its
+stale-provenance control and shows what the matched-provenance scoring gives
+instead. The older result files are kept for provenance, not as current claims.
+
+Two conclusions from that earlier work still stand and are unaffected: the
+pre-registered Enformer in-silico-deletion evaluation found no benefit
+(Δρ = −0.275), and apparent sign concordance of 0.70 sat below the 0.967
+majority-class baseline — a base-rate trap worth keeping in any evaluation suite
+(`results/fig3_baserate_trap.png`).
 
 ## Citation
 
-If you use this code, please cite the metadata in [`CITATION.cff`](CITATION.cff).
+See [`CITATION.cff`](CITATION.cff).
 
 ## License
 
-MIT (`LICENSE`). Benchmark tables remain under their original licenses; ENCODE tracks are public domain.
+MIT (`LICENSE`). Benchmark tables remain under their original licenses; ENCODE
+tracks are public domain.
