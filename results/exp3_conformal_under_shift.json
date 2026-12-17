@@ -1,0 +1,349 @@
+{
+  "config": {
+    "alpha": 0.1,
+    "nominal_coverage": 0.9,
+    "n_seeds": 5,
+    "n_repeats": 50,
+    "local_sizes": [
+      25,
+      50,
+      100
+    ],
+    "q_global_k562": 0.06634,
+    "n_calibration": 2072,
+    "heldout_chromosomes": [
+      "chr19"
+    ]
+  },
+  "panels": {
+    "K562_in_context": {
+      "n_pairs": 2260,
+      "hit_rate": 0.0257,
+      "global_calibration": {
+        "coverage": 0.8978,
+        "mean_width": 0.13269,
+        "winkler": 0.22129,
+        "median_abs_error": 0.02074
+      },
+      "local_recalibration": {
+        "25": {
+          "coverage_mean": 0.9131,
+          "coverage_sd": 0.0599,
+          "mean_width": 0.16643,
+          "n_repeats": 50
+        },
+        "50": {
+          "coverage_mean": 0.9048,
+          "coverage_sd": 0.0472,
+          "mean_width": 0.15092,
+          "n_repeats": 50
+        },
+        "100": {
+          "coverage_mean": 0.8995,
+          "coverage_sd": 0.0332,
+          "mean_width": 0.13844,
+          "n_repeats": 50
+        }
+      },
+      "selective_prediction": {
+        "aurc": 0.02975,
+        "overall_risk": 0.03078,
+        "curve": [
+          {
+            "retention": 1.0,
+            "coverage": 1.0,
+            "risk": 0.03078,
+            "n_selected": 2260.0
+          },
+          {
+            "retention": 0.8,
+            "coverage": 0.8,
+            "risk": 0.03075,
+            "n_selected": 1808.0
+          },
+          {
+            "retention": 0.6,
+            "coverage": 0.6,
+            "risk": 0.03028,
+            "n_selected": 1356.0
+          },
+          {
+            "retention": 0.4,
+            "coverage": 0.4,
+            "risk": 0.03118,
+            "n_selected": 904.0
+          }
+        ]
+      }
+    },
+    "GM12878_heldout_screen": {
+      "n_pairs": 68,
+      "hit_rate": 0.3088,
+      "global_calibration": {
+        "coverage": 0.7647,
+        "mean_width": 0.13269,
+        "winkler": 0.77972,
+        "median_abs_error": 0.02441
+      },
+      "local_recalibration": {},
+      "selective_prediction": {
+        "aurc": 0.03299,
+        "overall_risk": 0.06357,
+        "curve": [
+          {
+            "retention": 1.0,
+            "coverage": 1.0,
+            "risk": 0.06357,
+            "n_selected": 68.0
+          },
+          {
+            "retention": 0.8,
+            "coverage": 0.80882,
+            "risk": 0.04489,
+            "n_selected": 55.0
+          },
+          {
+            "retention": 0.6,
+            "coverage": 0.60294,
+            "risk": 0.04128,
+            "n_selected": 41.0
+          },
+          {
+            "retention": 0.4,
+            "coverage": 0.41176,
+            "risk": 0.02463,
+            "n_selected": 28.0
+          }
+        ]
+      }
+    },
+    "HCT116_heldout_screen": {
+      "n_pairs": 396,
+      "hit_rate": 0.101,
+      "global_calibration": {
+        "coverage": 0.8535,
+        "mean_width": 0.13269,
+        "winkler": 0.42433,
+        "median_abs_error": 0.02374
+      },
+      "local_recalibration": {
+        "25": {
+          "coverage_mean": 0.9245,
+          "coverage_sd": 0.0459,
+          "mean_width": 0.29654,
+          "n_repeats": 50
+        },
+        "50": {
+          "coverage_mean": 0.903,
+          "coverage_sd": 0.0413,
+          "mean_width": 0.20666,
+          "n_repeats": 50
+        },
+        "100": {
+          "coverage_mean": 0.9029,
+          "coverage_sd": 0.0283,
+          "mean_width": 0.18994,
+          "n_repeats": 50
+        }
+      },
+      "selective_prediction": {
+        "aurc": 0.04951,
+        "overall_risk": 0.04421,
+        "curve": [
+          {
+            "retention": 1.0,
+            "coverage": 1.0,
+            "risk": 0.04421,
+            "n_selected": 396.0
+          },
+          {
+            "retention": 0.8,
+            "coverage": 0.80051,
+            "risk": 0.04662,
+            "n_selected": 317.0
+          },
+          {
+            "retention": 0.6,
+            "coverage": 0.60101,
+            "risk": 0.04764,
+            "n_selected": 238.0
+          },
+          {
+            "retention": 0.4,
+            "coverage": 0.40152,
+            "risk": 0.05788,
+            "n_selected": 159.0
+          }
+        ]
+      }
+    },
+    "Jurkat_heldout_screen": {
+      "n_pairs": 75,
+      "hit_rate": 0.0933,
+      "global_calibration": {
+        "coverage": 0.8933,
+        "mean_width": 0.13269,
+        "winkler": 0.38223,
+        "median_abs_error": 0.01621
+      },
+      "local_recalibration": {
+        "25": {
+          "coverage_mean": 0.9054,
+          "coverage_sd": 0.0656,
+          "mean_width": 0.18864,
+          "n_repeats": 48
+        }
+      },
+      "selective_prediction": {
+        "aurc": 0.06597,
+        "overall_risk": 0.03477,
+        "curve": [
+          {
+            "retention": 1.0,
+            "coverage": 1.0,
+            "risk": 0.03477,
+            "n_selected": 75.0
+          },
+          {
+            "retention": 0.8,
+            "coverage": 0.8,
+            "risk": 0.03212,
+            "n_selected": 60.0
+          },
+          {
+            "retention": 0.6,
+            "coverage": 0.6,
+            "risk": 0.03464,
+            "n_selected": 45.0
+          },
+          {
+            "retention": 0.4,
+            "coverage": 0.4,
+            "risk": 0.03842,
+            "n_selected": 30.0
+          }
+        ]
+      }
+    },
+    "K562_heldout_screen": {
+      "n_pairs": 1918,
+      "hit_rate": 0.0892,
+      "global_calibration": {
+        "coverage": 0.8895,
+        "mean_width": 0.13269,
+        "winkler": 0.70728,
+        "median_abs_error": 0.01864
+      },
+      "local_recalibration": {
+        "25": {
+          "coverage_mean": 0.9216,
+          "coverage_sd": 0.0535,
+          "mean_width": 0.33971,
+          "n_repeats": 50
+        },
+        "50": {
+          "coverage_mean": 0.9002,
+          "coverage_sd": 0.0503,
+          "mean_width": 0.20817,
+          "n_repeats": 50
+        },
+        "100": {
+          "coverage_mean": 0.8957,
+          "coverage_sd": 0.0374,
+          "mean_width": 0.1653,
+          "n_repeats": 50
+        }
+      },
+      "selective_prediction": {
+        "aurc": 0.05197,
+        "overall_risk": 0.05344,
+        "curve": [
+          {
+            "retention": 1.0,
+            "coverage": 1.0,
+            "risk": 0.05344,
+            "n_selected": 1918.0
+          },
+          {
+            "retention": 0.8,
+            "coverage": 0.80031,
+            "risk": 0.05151,
+            "n_selected": 1535.0
+          },
+          {
+            "retention": 0.6,
+            "coverage": 0.6001,
+            "risk": 0.05186,
+            "n_selected": 1151.0
+          },
+          {
+            "retention": 0.4,
+            "coverage": 0.40042,
+            "risk": 0.0523,
+            "n_selected": 768.0
+          }
+        ]
+      }
+    },
+    "WTC11_heldout_screen": {
+      "n_pairs": 1921,
+      "hit_rate": 0.0182,
+      "global_calibration": {
+        "coverage": 0.9584,
+        "mean_width": 0.13269,
+        "winkler": 0.16063,
+        "median_abs_error": 0.01454
+      },
+      "local_recalibration": {
+        "25": {
+          "coverage_mean": 0.8966,
+          "coverage_sd": 0.0667,
+          "mean_width": 0.10974,
+          "n_repeats": 50
+        },
+        "50": {
+          "coverage_mean": 0.8884,
+          "coverage_sd": 0.0556,
+          "mean_width": 0.09617,
+          "n_repeats": 50
+        },
+        "100": {
+          "coverage_mean": 0.8951,
+          "coverage_sd": 0.0401,
+          "mean_width": 0.09708,
+          "n_repeats": 50
+        }
+      },
+      "selective_prediction": {
+        "aurc": 0.01983,
+        "overall_risk": 0.02112,
+        "curve": [
+          {
+            "retention": 1.0,
+            "coverage": 1.0,
+            "risk": 0.02112,
+            "n_selected": 1921.0
+          },
+          {
+            "retention": 0.8,
+            "coverage": 0.8001,
+            "risk": 0.02086,
+            "n_selected": 1537.0
+          },
+          {
+            "retention": 0.6,
+            "coverage": 0.60021,
+            "risk": 0.02082,
+            "n_selected": 1153.0
+          },
+          {
+            "retention": 0.4,
+            "coverage": 0.40031,
+            "risk": 0.02096,
+            "n_selected": 769.0
+          }
+        ]
+      }
+    }
+  }
+}
