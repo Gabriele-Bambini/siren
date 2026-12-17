@@ -31,3 +31,20 @@ keywords:
   - functional genomics
   - domain shift
   - model evaluation
+references:
+  - type: article
+    title: "An encyclopedia of human enhancer-gene regulatory interactions"
+    authors:
+      - given-names: Andreas R.
+        family-names: Gschwind
+      - name: "the ENCODE Consortium"
+    journal: Nature
+    volume: 657
+    issue: "8130"
+    start: 179
+    end: 190
+    year: 2026
+    doi: 10.1038/s41586-026-10781-4
+    notes: >-
+      Source of the EPCrisprBenchmark CRISPRi tables analysed here, distributed
+      with EngreitzLab/CRISPR_comparison.

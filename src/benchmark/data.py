@@ -1,6 +1,7 @@
 """Loader, feature blocks and evaluation primitives for the EPCrisprBenchmark panels.
 
-The two released CRISPRi tables (Gschwind et al., 2025, distributed with
+The two released CRISPRi tables (Gschwind et al., *Nature* 2026;657:179-190,
+doi:10.1038/s41586-026-10781-4, distributed with
 ``EngreitzLab/CRISPR_comparison``) are fetched on demand into ``data/raw/`` and
 cached, so every experiment in ``scripts/`` runs end-to-end from a clean clone
 with no manual download step.

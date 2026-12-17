@@ -37,7 +37,9 @@ python scripts/make_figures.py
 ```
 
 The two benchmark tables are fetched automatically into `data/raw/` from
-`EngreitzLab/CRISPR_comparison`; nothing else needs downloading. Each script
+`EngreitzLab/CRISPR_comparison` (Gschwind et al., *Nature* 2026;657:179-190,
+[doi:10.1038/s41586-026-10781-4](https://doi.org/10.1038/s41586-026-10781-4));
+nothing else needs downloading. Each script
 writes a JSON to `results/` and `make_figures.py` renders the three figures as
 PNG and PDF. `python scripts/demo_synthetic.py` exercises the whole pipeline on
 synthetic data in ~20 s with no network access.

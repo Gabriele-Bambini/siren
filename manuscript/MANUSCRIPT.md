@@ -64,9 +64,10 @@ reproduces every number in this paper from a clean clone.
 ## 1. Introduction
 
 CRISPRi screens that perturb candidate enhancers and read out gene expression are
-the ground truth for enhancer–gene regulatory prediction, and they are expensive.
+the ground truth for enhancer–gene regulatory prediction [1–3], and they are
+expensive.
 A model that could nominate the few element–gene pairs worth assaying in a cell
-type nobody has screened yet would change how these campaigns are designed. The
+type nobody has screened yet would change how these campaigns are designed [4,5]. The
 obstacle, as usually reported, is that such models do not transfer: performance
 measured in the training cell type does not survive the move to another.
 
@@ -105,8 +106,8 @@ data support.
 ### 2.1 Setup
 
 All experiments use the two CRISPRi tables released with the ENCODE
-enhancer–gene benchmark (Gschwind et al., 2025, distributed with
-`EngreitzLab/CRISPR_comparison`): 10,356 valid K562 training pairs and 4,378
+enhancer–gene benchmark [5] (distributed with `EngreitzLab/CRISPR_comparison`):
+10,356 valid K562 training pairs and 4,378
 valid held-out pairs spanning GM12878 (n = 68), HCT116 (n = 396), Jurkat
 (n = 75), a second K562 screen (n = 1,918) and WTC11 (n = 1,921). Hit rates
 range from 1.8% (WTC11) to 30.9% (GM12878) — a 17-fold spread that is itself
@@ -251,6 +252,14 @@ suggest that benchmark releases state the provenance requirement explicitly and
 that papers report a provenance ablation (our conditions B and D) as a standard
 control.
 
+The claim is not that the field lacks cross-cell-type models — scE2G predicts
+enhancer–gene regulation from single-cell accessibility in cell types it was not
+trained on [6] — but that the evaluation convention around them can report a
+working model as a broken one. A complementary failure is already documented on
+the sequence side, where state-of-the-art models capture promoter determinants
+but largely miss the causal effects of distal enhancers [7]; what we describe is
+its evaluation-side analogue, and it is cheaper to fix.
+
 The metric failure is subtler because Spearman ρ looks like a dimensionless,
 comparable quantity. It is not: its attainable maximum on a CRISPRi panel is set
 by how many pairs are true hits and how precisely effects were measured. Two
@@ -309,11 +318,15 @@ pairs divided by the panel hit rate (floor of 10 ranked pairs). Normalised AUPRC
 = average precision divided by the hit rate. Oracle ceiling = Spearman ρ between
 the binary significance indicator and |effect size| on the same panel.
 
-**Uncertainty.** Split conformal at α = 0.10 on 25% of the training split
+**Uncertainty.** Split conformal [8,9] at α = 0.10 on 25% of the training split
 (2,072 pairs), using `src.evaluation.conformal.conformal_quantile`
 (rank ⌈(n+1)(1−α)⌉). Local recalibration draws calibration pairs by element until
 *n* pairs are reached, evaluating on the remaining elements; 50 seeded repeats.
-Selective prediction ranks by across-seed standard deviation.
+Local recalibration is the simplest response to the shift; weighted conformal
+methods that reweight calibration scores by a covariate-shift likelihood ratio
+[10] are an alternative we do not pursue, because the shift between these panels
+is in the response as much as in the covariates. Selective prediction [11] ranks
+by across-seed standard deviation.
 
 **Inference.** Paired bootstrap over 2,000 resamples of *elements* (not pairs),
 reporting the median and the 2.5/97.5 percentiles of the difference.
@@ -346,9 +359,40 @@ are written as JSON to `results/` and figures as PNG and PDF. Unit tests
 - **Figure 3** `results/fig3_deployment_protocol.pdf` — labelled pairs needed for
   ranking (none) and for calibrated intervals (~50).
 
-## 7. Reference
+## 7. References
 
-Gschwind AR *et al.* A benchmark of enhancer–gene regulatory interactions
-measured by CRISPR perturbation. 2025. Data distributed with
-`EngreitzLab/CRISPR_comparison`. *(Verify the final citation against the
-published version before submission.)*
+1. Fulco CP, Nasser J, Jones TR, Munson G, Bergman DT, Subramanian V, et al.
+   Activity-by-contact model of enhancer–promoter regulation from thousands of
+   CRISPR perturbations. *Nat Genet.* 2019;51(12):1664–1669.
+   doi:10.1038/s41588-019-0538-0
+2. Gasperini M, Hill AJ, McFaline-Figueroa JL, Martin B, Kim S, Zhang MD, et al.
+   A genome-wide framework for mapping gene regulation via cellular genetic
+   screens. *Cell.* 2019;176(1–2):377–390.e19. doi:10.1016/j.cell.2018.11.029
+3. Schraivogel D, Gschwind AR, Milbank JH, Leonce DR, Jakob P, Mathur L, et al.
+   Targeted Perturb-seq enables genome-scale genetic screens in single cells.
+   *Nat Methods.* 2020;17(6):629–635. doi:10.1038/s41592-020-0837-5
+4. Nasser J, Bergman DT, Fulco CP, Guckelberger P, Doughty BR, Patwardhan TA,
+   et al. Genome-wide enhancer maps link risk variants to disease genes.
+   *Nature.* 2021;593(7858):238–243. doi:10.1038/s41586-021-03446-x
+5. Gschwind AR, Mualim KS, Karbalayghareh A, Sheth MU, Dey KK, Jagoda E, et al.
+   An encyclopedia of human enhancer–gene regulatory interactions. *Nature.*
+   2026;657(8130):179–190. doi:10.1038/s41586-026-10781-4
+   *(Source of the EPCrisprBenchmark tables used here; the benchmarking code is
+   distributed as `EngreitzLab/CRISPR_comparison`.)*
+6. Sheth MU, Qiu W-L, Ma XR, Gschwind AR, Jagoda E, Tan AS, et al. Mapping
+   enhancer–gene regulatory interactions from single-cell data. *Nat Genet.*
+   2026;58(8):1941–1952. doi:10.1038/s41588-026-02695-8
+7. Karollus A, Mauermeier T, Gagneur J. Current sequence-based models capture
+   gene expression determinants in promoters but mostly ignore distal enhancers.
+   *Genome Biol.* 2023;24(1):56. doi:10.1186/s13059-023-02899-9
+8. Vovk V, Gammerman A, Shafer G. *Algorithmic Learning in a Random World.*
+   New York: Springer; 2005.
+9. Lei J, G'Sell M, Rinaldo A, Tibshirani RJ, Wasserman L. Distribution-free
+   predictive inference for regression. *J Am Stat Assoc.*
+   2018;113(523):1094–1111. doi:10.1080/01621459.2017.1307116
+10. Tibshirani RJ, Barber RF, Candès EJ, Ramdas A. Conformal prediction under
+    covariate shift. In: *Advances in Neural Information Processing Systems 32*
+    (NeurIPS 2019). p. 2530–2540.
+11. Geifman Y, El-Yaniv R. Selective classification for deep neural networks.
+    In: *Advances in Neural Information Processing Systems 30* (NIPS 2017).
+    p. 4878–4887.
