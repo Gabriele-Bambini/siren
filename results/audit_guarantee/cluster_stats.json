@@ -1,0 +1,54 @@
+{
+ "K562_train": {
+  "pairs": 10356,
+  "elements": 3941,
+  "genes": 2113,
+  "clusters": 663,
+  "largest_cluster_pairs": 982,
+  "largest_cluster_share": 0.09482425646967942,
+  "singleton_clusters": 276,
+  "by_cell_type": {
+   "K562": {
+    "pairs": 10356,
+    "clusters": 663,
+    "largest_cluster_share": 0.09482425646967942
+   }
+  }
+ },
+ "heldout": {
+  "pairs": 4378,
+  "elements": 1697,
+  "genes": 535,
+  "clusters": 186,
+  "largest_cluster_pairs": 384,
+  "largest_cluster_share": 0.0877112836911832,
+  "singleton_clusters": 70,
+  "by_cell_type": {
+   "GM12878": {
+    "pairs": 68,
+    "clusters": 9,
+    "largest_cluster_share": 0.7647058823529411
+   },
+   "HCT116": {
+    "pairs": 396,
+    "clusters": 5,
+    "largest_cluster_share": 0.648989898989899
+   },
+   "Jurkat": {
+    "pairs": 75,
+    "clusters": 5,
+    "largest_cluster_share": 0.8533333333333334
+   },
+   "K562": {
+    "pairs": 1918,
+    "clusters": 157,
+    "largest_cluster_share": 0.0740354535974974
+   },
+   "WTC11": {
+    "pairs": 1921,
+    "clusters": 22,
+    "largest_cluster_share": 0.19989588755856325
+   }
+  }
+ }
+}

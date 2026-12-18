@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: >-
   If you use this software, please cite it using the metadata below.
-title: "SIREN: calibrated baselines for CRISPRi enhancer-gene prediction"
+title: "SIREN: a pre-specified audit of evaluation and conformal hit calling on a CRISPRi enhancer-gene benchmark"
 authors:
   - given-names: Gabriele
     family-names: Bambini
@@ -12,15 +12,20 @@ license: MIT
 type: software
 repository-code: "https://github.com/Gabriele-Bambini/siren"
 abstract: >-
-  Benchmark code and results for CRISPRi enhancer-gene effect prediction on
-  EPCrisprBenchmark K562 (10,356 valid pairs). Evaluates a distance and
-  cell-type-matched ATAC gradient-boosting baseline with split-conformal
-  prediction intervals, cross-cell-type and cross-screen transfer, Enformer
-  in-silico deletion counterfactuals, and alternative ranking and two-stage
-  formulations.
+  Pre-specified audit of evaluation practice and of conformal selection on the
+  public EPCrisprBenchmark CRISPRi enhancer-gene data (10,356 K562 pairs;
+  4,378 held-out pairs). Quantifies the prevalence ceiling of top-fraction
+  enrichment, the effect of resampling clusters instead of pairs, and the
+  instability of the majority class across screens; replicates a gain of
+  chromatin-activity features over distance under leave-one-chromosome-out
+  validation; and shows that conformal hit calling with FDR control is valid
+  under random splits but nearly silent and not robust to a change of screen.
+  Withdraws or qualifies several claims of the first release.
 keywords:
   - CRISPRi
   - enhancer-gene prediction
   - benchmark
   - conformal prediction
+  - false discovery rate
+  - evaluation methodology
   - functional genomics
