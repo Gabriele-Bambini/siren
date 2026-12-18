@@ -1,0 +1,21 @@
+[00:29:24] ELIGIBLE chromosomes=['chr1', 'chr11', 'chr12', 'chr19', 'chr3', 'chr6', 'chr8', 'chrX'] cell_types=['HCT116', 'K562', 'WTC11'] datasets=['Gasperini2019', 'Nasser2021', 'Schraivogel2020']
+[00:29:24] E1/D1: leave-one-chromosome-out
+[00:29:44] E2: exchangeable random splits
+[00:29:58] E3: chromosome shift
+[00:30:27]   E3 chr1: done in 29s
+[00:31:12]   E3 chr11: done in 45s
+[00:31:37]   E3 chr12: done in 25s
+[00:32:48]   E3 chr19: done in 71s
+[00:33:18]   E3 chr3: done in 30s
+[00:33:40]   E3 chr6: done in 22s
+[00:34:09]   E3 chr8: done in 29s
+[00:34:43]   E3 chrX: done in 34s
+[00:34:43] E4/S1: cell-type shift
+[00:35:04]   E4 HCT116 done
+[00:36:05]   E4 K562 done
+[00:37:06]   E4 WTC11 done
+[00:37:06] S2: leave-one-dataset-out (K562)
+[00:39:53]   S2 Gasperini2019: done in 168s
+[00:41:40]   S2 Nasser2021: done in 106s
+[00:42:21]   S2 Schraivogel2020: done in 41s
+[00:42:21] DONE
