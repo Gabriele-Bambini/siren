@@ -50,3 +50,23 @@ names, cluster sizes and distance/label dtypes.
   panel" quoted in the v1 README; the v1 figure labels it "held-out chroms". The held-out file
   holds different screens, not left-out chromosomes. Whether the v1 panel is that file is
   checked in the final report, not assumed.
+
+## Post-run notes (after reading the results; no rule was changed)
+
+* **Mechanical outcome vs. substance.** All four confirmatory decision rules are met on the
+  pre-specified criteria (E1 ratio 1.20; E2 and E3 FDR_hat <= 0.10; E4 no violation). They are
+  met largely because the procedure rarely selects anything at alpha = 0.10 (empty selections
+  in 65-100% of replicates for most scenarios, power 0-6% in E2, median power 0.00-0.03 in E3).
+  `FDP = 0` for an empty selection, so the FDR criterion is trivially satisfied by silence.
+  The report therefore always prints power and the empty fraction next to FDR.
+* **Violations that the rules do not capture.** E3: `S_act` on chr6 has FDR_hat 0.383
+  (listed in the rule table, but the median rule passes). S2 (secondary): leaving out
+  Gasperini2019 gives FDR_hat 0.239 (`S_dist`, CI 0.179-0.297) and 0.300 (`S_act`, CI 0.239-0.356).
+  S1: recalibration with target nulls does not restore control in HCT116 (5 clusters).
+* **v1 panel identity.** The K562 rows of the held-out file have n = 1,918 and a `Significant`
+  prevalence of 0.0892, identical to the "K562 held-out panel" in the v1 results
+  (`diag_w7b.json`: n = 1918, prev = 0.0892). The panel is a set of different screens, not
+  left-out chromosomes, and the v1 figure label "held-out chroms" is wrong.
+* **Label difference.** `Regulated` prevalence is 4.5% in K562 training; among `Significant`
+  pairs the fraction with negative effect is 0.863 (training) but 0.429 in WTC11 and 0.387 in
+  K562_DC_TAP, so the "all negative" constant predictor is not a stable baseline across screens.
